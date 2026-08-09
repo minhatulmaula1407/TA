@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_7141e114354a2022837202adb9530138 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_7141e114354a2022837202adb9530138" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_7141e114354a2022837202adb9530138 = L.map(
+                "map_7141e114354a2022837202adb9530138",
+                {
+                    center: [-2.5, 118.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4af24c0012d9a7ae3146dee4e7c2b4bd = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4af24c0012d9a7ae3146dee4e7c2b4bd.addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var marker_e360d99bd31ed2b25fae45a5ab773ab7 = L.marker(
+                [-6.986057320154211, 135.95250107552226],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_5124a64c02ec35423b54cbd0cdb3eba5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_beccfe6214858a60293492f4ee6b0068 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_69b523f788fe078e62b84de23caa35c2 = $(`<div id="html_69b523f788fe078e62b84de23caa35c2" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Arafuru Bagian Tengah</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 8 kasus                 </span>             </div>             </div>`)[0];
+                popup_beccfe6214858a60293492f4ee6b0068.setContent(html_69b523f788fe078e62b84de23caa35c2);
+            
+        
+
+        marker_e360d99bd31ed2b25fae45a5ab773ab7.bindPopup(popup_beccfe6214858a60293492f4ee6b0068)
+        ;
+
+        
+    
+    
+                marker_e360d99bd31ed2b25fae45a5ab773ab7.setIcon(icon_5124a64c02ec35423b54cbd0cdb3eba5);
+            
+    
+            var marker_996f52269384732d6c24fc1edfb18c8a = L.marker(
+                [-11.022497068163089, 120.97232107381488],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_52113aa0b1b4258b00e1a2c0c28828ca = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4cae9e1b153892b751df896862d776ed = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_54c5002a0257fdf6e5cdb98c36dfe54c = $(`<div id="html_54c5002a0257fdf6e5cdb98c36dfe54c" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Selatan NTT</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 52 kasus                 </span>             </div>             </div>`)[0];
+                popup_4cae9e1b153892b751df896862d776ed.setContent(html_54c5002a0257fdf6e5cdb98c36dfe54c);
+            
+        
+
+        marker_996f52269384732d6c24fc1edfb18c8a.bindPopup(popup_4cae9e1b153892b751df896862d776ed)
+        ;
+
+        
+    
+    
+                marker_996f52269384732d6c24fc1edfb18c8a.setIcon(icon_52113aa0b1b4258b00e1a2c0c28828ca);
+            
+    
+            var marker_ec4f6f2fe1594d2bf2de370cdcb9a919 = L.marker(
+                [2.0236471214164014, 140.51766994874228],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_f5a381b9670d0e3752b6887f03ddd997 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dcc9c3a3b370a220b2a6dd867d75e2c4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ca3aa01b93262204a8ac08a04945d8cc = $(`<div id="html_ca3aa01b93262204a8ac08a04945d8cc" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Pasifik Utara Papua</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 38 kasus                 </span>             </div>             </div>`)[0];
+                popup_dcc9c3a3b370a220b2a6dd867d75e2c4.setContent(html_ca3aa01b93262204a8ac08a04945d8cc);
+            
+        
+
+        marker_ec4f6f2fe1594d2bf2de370cdcb9a919.bindPopup(popup_dcc9c3a3b370a220b2a6dd867d75e2c4)
+        ;
+
+        
+    
+    
+                marker_ec4f6f2fe1594d2bf2de370cdcb9a919.setIcon(icon_f5a381b9670d0e3752b6887f03ddd997);
+            
+    
+            var marker_b9b9d01f58eeb68582919252924bf26c = L.marker(
+                [3.0392179567704845, 100.45869388326294],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_9d1ec8bc4c1b82f3132545080b05c3de = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_836e66a16b0d8e26b6801f3f1a71a13c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d5569e8c64a525cf4f584b911a5afd0d = $(`<div id="html_d5569e8c64a525cf4f584b911a5afd0d" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Selat Malaka Bagian Tengah</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 1<br>                     <b>Kategori:</b> Kerawanan Sangat Tinggi<br>                     <b>Total Kejadian:</b> 265 kasus                 </span>             </div>             </div>`)[0];
+                popup_836e66a16b0d8e26b6801f3f1a71a13c.setContent(html_d5569e8c64a525cf4f584b911a5afd0d);
+            
+        
+
+        marker_b9b9d01f58eeb68582919252924bf26c.bindPopup(popup_836e66a16b0d8e26b6801f3f1a71a13c)
+        ;
+
+        
+    
+    
+                marker_b9b9d01f58eeb68582919252924bf26c.setIcon(icon_9d1ec8bc4c1b82f3132545080b05c3de);
+            
+    
+            var marker_2b6d3ca1364e7e5561e356915acd0d0b = L.marker(
+                [4.992192181968527, 92.9529797219438],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_490eab3e800ed0b30ec97ca266cc3032 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e85acf39346d1f8af4820db3910815c7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f083af09c08948c6d1f3a764829040ff = $(`<div id="html_f083af09c08948c6d1f3a764829040ff" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Barat Aceh</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 12 kasus                 </span>             </div>             </div>`)[0];
+                popup_e85acf39346d1f8af4820db3910815c7.setContent(html_f083af09c08948c6d1f3a764829040ff);
+            
+        
+
+        marker_2b6d3ca1364e7e5561e356915acd0d0b.bindPopup(popup_e85acf39346d1f8af4820db3910815c7)
+        ;
+
+        
+    
+    
+                marker_2b6d3ca1364e7e5561e356915acd0d0b.setIcon(icon_490eab3e800ed0b30ec97ca266cc3032);
+            
+    
+            var marker_1fc218fa991e131fd1d73bc4fa11c1a6 = L.marker(
+                [0.47186379748036034, 95.50053552881033],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_45b3c5dbf3457d89b4ac17c9c0cf1edf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9e5c8cdb3835d0e41436b874b12b6d60 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_862b1fff9797e41e9f952aaf74f098ee = $(`<div id="html_862b1fff9797e41e9f952aaf74f098ee" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Barat Kep. Nias</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 2 kasus                 </span>             </div>             </div>`)[0];
+                popup_9e5c8cdb3835d0e41436b874b12b6d60.setContent(html_862b1fff9797e41e9f952aaf74f098ee);
+            
+        
+
+        marker_1fc218fa991e131fd1d73bc4fa11c1a6.bindPopup(popup_9e5c8cdb3835d0e41436b874b12b6d60)
+        ;
+
+        
+    
+    
+                marker_1fc218fa991e131fd1d73bc4fa11c1a6.setIcon(icon_45b3c5dbf3457d89b4ac17c9c0cf1edf);
+            
+    
+            var marker_f6493e40c813c78fb162879c0ec753a2 = L.marker(
+                [-2.5473464030316135, 97.96988376506866],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_ca634a78b3fa58fb5c1825ee695742b5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_67547a25f07a2c4b35b9e4db31888318 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1e21aaf7ef488c8eed9d60fd0e7990fa = $(`<div id="html_1e21aaf7ef488c8eed9d60fd0e7990fa" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Barat Kep. Mentawai</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 2 kasus                 </span>             </div>             </div>`)[0];
+                popup_67547a25f07a2c4b35b9e4db31888318.setContent(html_1e21aaf7ef488c8eed9d60fd0e7990fa);
+            
+        
+
+        marker_f6493e40c813c78fb162879c0ec753a2.bindPopup(popup_67547a25f07a2c4b35b9e4db31888318)
+        ;
+
+        
+    
+    
+                marker_f6493e40c813c78fb162879c0ec753a2.setIcon(icon_ca634a78b3fa58fb5c1825ee695742b5);
+            
+    
+            var marker_c043daf9bf501ae85b548fc8ea9f55ae = L.marker(
+                [-4.485011556222048, 100.50449414806032],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_7cc5c17213aeb088d9b0d2e70b508865 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_caa81e278a109c3d82da75c0a5476391 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_758a7d9096b7527d80f2a4454a79ca30 = $(`<div id="html_758a7d9096b7527d80f2a4454a79ca30" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Barat Bengkulu</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 8 kasus                 </span>             </div>             </div>`)[0];
+                popup_caa81e278a109c3d82da75c0a5476391.setContent(html_758a7d9096b7527d80f2a4454a79ca30);
+            
+        
+
+        marker_c043daf9bf501ae85b548fc8ea9f55ae.bindPopup(popup_caa81e278a109c3d82da75c0a5476391)
+        ;
+
+        
+    
+    
+                marker_c043daf9bf501ae85b548fc8ea9f55ae.setIcon(icon_7cc5c17213aeb088d9b0d2e70b508865);
+            
+    
+            var marker_3f1ce9d1009916a1d937c0d2f68c2f90 = L.marker(
+                [-5.52795593779593, 129.50892656838758],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_6fddc7285bb457505d7369ddb059bd0b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_281aeca1a1a3b5055f742a83cfa553ca = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a8e49f7c14ab36641804280a3fef9de6 = $(`<div id="html_a8e49f7c14ab36641804280a3fef9de6" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Banda</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 9 kasus                 </span>             </div>             </div>`)[0];
+                popup_281aeca1a1a3b5055f742a83cfa553ca.setContent(html_a8e49f7c14ab36641804280a3fef9de6);
+            
+        
+
+        marker_3f1ce9d1009916a1d937c0d2f68c2f90.bindPopup(popup_281aeca1a1a3b5055f742a83cfa553ca)
+        ;
+
+        
+    
+    
+                marker_3f1ce9d1009916a1d937c0d2f68c2f90.setIcon(icon_6fddc7285bb457505d7369ddb059bd0b);
+            
+    
+            var marker_63bf78744231fe723dcf657de69fcabe = L.marker(
+                [-6.469056954332217, 101.95064987596781],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_0c615f34db142771b622dcccf856ca05 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_62f1cc8daeff992fe95b780c9b327783 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b745c1a423e9b7a2cb72881f0fd0fc72 = $(`<div id="html_b745c1a423e9b7a2cb72881f0fd0fc72" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Barat Lampung</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 1 kasus                 </span>             </div>             </div>`)[0];
+                popup_62f1cc8daeff992fe95b780c9b327783.setContent(html_b745c1a423e9b7a2cb72881f0fd0fc72);
+            
+        
+
+        marker_63bf78744231fe723dcf657de69fcabe.bindPopup(popup_62f1cc8daeff992fe95b780c9b327783)
+        ;
+
+        
+    
+    
+                marker_63bf78744231fe723dcf657de69fcabe.setIcon(icon_0c615f34db142771b622dcccf856ca05);
+            
+    
+            var marker_376d76a1e0b765ba2e67b1cff191b586 = L.marker(
+                [1.0305819251832808, 126.51981393949882],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_238ef78e7889b3f75fd766f322a629ec = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ce2492d18333d837d0f7979a8462879a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0e7a18a1553f23433655edc83608e612 = $(`<div id="html_0e7a18a1553f23433655edc83608e612" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Maluku</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 2<br>                     <b>Kategori:</b> Kerawanan Tinggi<br>                     <b>Total Kejadian:</b> 105 kasus                 </span>             </div>             </div>`)[0];
+                popup_ce2492d18333d837d0f7979a8462879a.setContent(html_0e7a18a1553f23433655edc83608e612);
+            
+        
+
+        marker_376d76a1e0b765ba2e67b1cff191b586.bindPopup(popup_ce2492d18333d837d0f7979a8462879a)
+        ;
+
+        
+    
+    
+                marker_376d76a1e0b765ba2e67b1cff191b586.setIcon(icon_238ef78e7889b3f75fd766f322a629ec);
+            
+    
+            var marker_6d4b0a65d2f3503faa09893b55404154 = L.marker(
+                [-8.015974948348202, 106.96554794998117],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_600d65fd1244fd4896663523e8241be7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c6060ff094d65175b4d8f111b55dbfd7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_84fd84940d5ccfc80515fbbe9f9d9285 = $(`<div id="html_84fd84940d5ccfc80515fbbe9f9d9285" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Selatan Jawa Barat</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 3 kasus                 </span>             </div>             </div>`)[0];
+                popup_c6060ff094d65175b4d8f111b55dbfd7.setContent(html_84fd84940d5ccfc80515fbbe9f9d9285);
+            
+        
+
+        marker_6d4b0a65d2f3503faa09893b55404154.bindPopup(popup_c6060ff094d65175b4d8f111b55dbfd7)
+        ;
+
+        
+    
+    
+                marker_6d4b0a65d2f3503faa09893b55404154.setIcon(icon_600d65fd1244fd4896663523e8241be7);
+            
+    
+            var marker_03ae5e3577b63461cbfe1f4186ad5cc4 = L.marker(
+                [-9.454278692779322, 112.98365945451127],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_649b2385108f1e548d0acc84c2ab35e5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cb51360ee52425775b0d88df878c745a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9acf93b8a5ca9c88913823a58f1f1faf = $(`<div id="html_9acf93b8a5ca9c88913823a58f1f1faf" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Selatan Jawa Timur</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 3 kasus                 </span>             </div>             </div>`)[0];
+                popup_cb51360ee52425775b0d88df878c745a.setContent(html_9acf93b8a5ca9c88913823a58f1f1faf);
+            
+        
+
+        marker_03ae5e3577b63461cbfe1f4186ad5cc4.bindPopup(popup_cb51360ee52425775b0d88df878c745a)
+        ;
+
+        
+    
+    
+                marker_03ae5e3577b63461cbfe1f4186ad5cc4.setIcon(icon_649b2385108f1e548d0acc84c2ab35e5);
+            
+    
+            var marker_dbd15efef997cc808652fe12651de675 = L.marker(
+                [5.459274584338015, 99.45967163768334],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_7a6be3bc0714e766614783e717e91699 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b335d732635f60c8d6384b4d993a81e3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b3fca3390708d318fff74b5cbddad12e = $(`<div id="html_b3fca3390708d318fff74b5cbddad12e" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Selat Malaka Bagian Utara</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 38 kasus                 </span>             </div>             </div>`)[0];
+                popup_b335d732635f60c8d6384b4d993a81e3.setContent(html_b3fca3390708d318fff74b5cbddad12e);
+            
+        
+
+        marker_dbd15efef997cc808652fe12651de675.bindPopup(popup_b335d732635f60c8d6384b4d993a81e3)
+        ;
+
+        
+    
+    
+                marker_dbd15efef997cc808652fe12651de675.setIcon(icon_7a6be3bc0714e766614783e717e91699);
+            
+    
+            var marker_8124f87bf99691935639606fcd35a7f6 = L.marker(
+                [6.034749436634746, 109.01037260313669],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_601afb1487db70714f43bc980fb54941 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e45fcbdabda792100d9416c01a3a46af = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_fb9d4882bf1c5233e6c6c421e24d30d0 = $(`<div id="html_fb9d4882bf1c5233e6c6c421e24d30d0" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Natuna Utara</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 18 kasus                 </span>             </div>             </div>`)[0];
+                popup_e45fcbdabda792100d9416c01a3a46af.setContent(html_fb9d4882bf1c5233e6c6c421e24d30d0);
+            
+        
+
+        marker_8124f87bf99691935639606fcd35a7f6.bindPopup(popup_e45fcbdabda792100d9416c01a3a46af)
+        ;
+
+        
+    
+    
+                marker_8124f87bf99691935639606fcd35a7f6.setIcon(icon_601afb1487db70714f43bc980fb54941);
+            
+    
+            var marker_17b3bb174f69396328cbedb3ef649c57 = L.marker(
+                [-5.769287172672562, 111.02297317866937],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_9ef640737068ec69d2f73549ec46eab0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1397ce3fd6971ddb9aaf7d10c9a40610 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_41dc877758c948f6a7d63bbbaed858a6 = $(`<div id="html_41dc877758c948f6a7d63bbbaed858a6" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Jawa Bagian Tengah</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 3 kasus                 </span>             </div>             </div>`)[0];
+                popup_1397ce3fd6971ddb9aaf7d10c9a40610.setContent(html_41dc877758c948f6a7d63bbbaed858a6);
+            
+        
+
+        marker_17b3bb174f69396328cbedb3ef649c57.bindPopup(popup_1397ce3fd6971ddb9aaf7d10c9a40610)
+        ;
+
+        
+    
+    
+                marker_17b3bb174f69396328cbedb3ef649c57.setIcon(icon_9ef640737068ec69d2f73549ec46eab0);
+            
+    
+            var marker_aaaf82139479a83fa62a5460fcfcb290 = L.marker(
+                [-5.99637719085453, 114.04731157639793],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_347405fd115f523d5da4b3b5ddeb80ab = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_712fa33556646bb3367d8ee7fd773f69 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_324069d71f0b7591680926ddcbcb1806 = $(`<div id="html_324069d71f0b7591680926ddcbcb1806" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Jawa Bagian Timur</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 30 kasus                 </span>             </div>             </div>`)[0];
+                popup_712fa33556646bb3367d8ee7fd773f69.setContent(html_324069d71f0b7591680926ddcbcb1806);
+            
+        
+
+        marker_aaaf82139479a83fa62a5460fcfcb290.bindPopup(popup_712fa33556646bb3367d8ee7fd773f69)
+        ;
+
+        
+    
+    
+                marker_aaaf82139479a83fa62a5460fcfcb290.setIcon(icon_347405fd115f523d5da4b3b5ddeb80ab);
+            
+    
+            var marker_7945b2533281bb070d09122d018bdf67 = L.marker(
+                [-8.312146562279166, 115.30520406312732],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_b671dd7b5580213e1c48ea5d21d6258e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a342c5d397163eef690def8d49dc790b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_577b40537fd6ee4ff284c1a9c43b8af1 = $(`<div id="html_577b40537fd6ee4ff284c1a9c43b8af1" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Bali</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 8 kasus                 </span>             </div>             </div>`)[0];
+                popup_a342c5d397163eef690def8d49dc790b.setContent(html_577b40537fd6ee4ff284c1a9c43b8af1);
+            
+        
+
+        marker_7945b2533281bb070d09122d018bdf67.bindPopup(popup_a342c5d397163eef690def8d49dc790b)
+        ;
+
+        
+    
+    
+                marker_7945b2533281bb070d09122d018bdf67.setIcon(icon_b671dd7b5580213e1c48ea5d21d6258e);
+            
+    
+            var marker_367839ba763e7780c46d603031e1bf6b = L.marker(
+                [-8.1170595335747, 114.56185197523642],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_ef259a75ab1753ab0e4754f34491d34c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e0c1a5928762cac28753c4e007cb435d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3f0be8196f2c49839ef0d3474979a4ac = $(`<div id="html_3f0be8196f2c49839ef0d3474979a4ac" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Teluk Bali</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 31 kasus                 </span>             </div>             </div>`)[0];
+                popup_e0c1a5928762cac28753c4e007cb435d.setContent(html_3f0be8196f2c49839ef0d3474979a4ac);
+            
+        
+
+        marker_367839ba763e7780c46d603031e1bf6b.bindPopup(popup_e0c1a5928762cac28753c4e007cb435d)
+        ;
+
+        
+    
+    
+                marker_367839ba763e7780c46d603031e1bf6b.setIcon(icon_ef259a75ab1753ab0e4754f34491d34c);
+            
+    
+            var marker_9fb033e2e4c18e621830c983c1cc0b14 = L.marker(
+                [-2.963829309968922, 117.00773521452568],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_f25c21795f6bacc5dff34cd307ee5a77 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_95afb21a627bb9327e70594a808773cf = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_21a62ef9878e8cc6cdd0f37c25f38972 = $(`<div id="html_21a62ef9878e8cc6cdd0f37c25f38972" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Selat Makassar Bagian Selatan</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 15 kasus                 </span>             </div>             </div>`)[0];
+                popup_95afb21a627bb9327e70594a808773cf.setContent(html_21a62ef9878e8cc6cdd0f37c25f38972);
+            
+        
+
+        marker_9fb033e2e4c18e621830c983c1cc0b14.bindPopup(popup_95afb21a627bb9327e70594a808773cf)
+        ;
+
+        
+    
+    
+                marker_9fb033e2e4c18e621830c983c1cc0b14.setIcon(icon_f25c21795f6bacc5dff34cd307ee5a77);
+            
+    
+            var marker_7057833bc52538bb2fa22b69313af17b = L.marker(
+                [-2.979542816378508, 129.95458243836558],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_d60ffef21f0caf7c6f8251218c325d2e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b9c7e6c558b703b93dd05892609c68a5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3791008dc7cf87a42c74b69885ddaa6d = $(`<div id="html_3791008dc7cf87a42c74b69885ddaa6d" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Seram</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 33 kasus                 </span>             </div>             </div>`)[0];
+                popup_b9c7e6c558b703b93dd05892609c68a5.setContent(html_3791008dc7cf87a42c74b69885ddaa6d);
+            
+        
+
+        marker_7057833bc52538bb2fa22b69313af17b.bindPopup(popup_b9c7e6c558b703b93dd05892609c68a5)
+        ;
+
+        
+    
+    
+                marker_7057833bc52538bb2fa22b69313af17b.setIcon(icon_d60ffef21f0caf7c6f8251218c325d2e);
+            
+    
+            var marker_afe9c0fc8f37c662629024f16fc1841c = L.marker(
+                [-5.027210172434845, 135.9789387963602],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_b631c8814fefb0b0f3f7afcde491b490 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8dcf162bc4226b3496063c50b0d413ec = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_422f75dd21f4f458678fad55c7156a34 = $(`<div id="html_422f75dd21f4f458678fad55c7156a34" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Arafuru Bagian Utara</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 25 kasus                 </span>             </div>             </div>`)[0];
+                popup_8dcf162bc4226b3496063c50b0d413ec.setContent(html_422f75dd21f4f458678fad55c7156a34);
+            
+        
+
+        marker_afe9c0fc8f37c662629024f16fc1841c.bindPopup(popup_8dcf162bc4226b3496063c50b0d413ec)
+        ;
+
+        
+    
+    
+                marker_afe9c0fc8f37c662629024f16fc1841c.setIcon(icon_b631c8814fefb0b0f3f7afcde491b490);
+            
+    
+            var marker_e0a64b06a4460c043ee5fd0247248876 = L.marker(
+                [-7.542020802307637, 120.9732790886361],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_6268789cb0b0f8eb6e2669d1c362101e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6c60a8da05a7a7bb0a5d31346ba54e69 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e05fec7fe311bd62d2c2261fe748a715 = $(`<div id="html_e05fec7fe311bd62d2c2261fe748a715" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Flores</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 37 kasus                 </span>             </div>             </div>`)[0];
+                popup_6c60a8da05a7a7bb0a5d31346ba54e69.setContent(html_e05fec7fe311bd62d2c2261fe748a715);
+            
+        
+
+        marker_e0a64b06a4460c043ee5fd0247248876.bindPopup(popup_6c60a8da05a7a7bb0a5d31346ba54e69)
+        ;
+
+        
+    
+    
+                marker_e0a64b06a4460c043ee5fd0247248876.setIcon(icon_6268789cb0b0f8eb6e2669d1c362101e);
+            
+    
+            var marker_b494c94663647eb4e0366b7bad4f3b41 = L.marker(
+                [-2.539899857059027, 108.47779736031102],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_a8202fd97be67028d6dfb4c2f49df6fa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5def794fbb554355bbfb82981d158e09 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_28387f5ad7e174bbc14cbbc2ccfc4e73 = $(`<div id="html_28387f5ad7e174bbc14cbbc2ccfc4e73" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Selat Karimata Bagian Selatan</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 35 kasus                 </span>             </div>             </div>`)[0];
+                popup_5def794fbb554355bbfb82981d158e09.setContent(html_28387f5ad7e174bbc14cbbc2ccfc4e73);
+            
+        
+
+        marker_b494c94663647eb4e0366b7bad4f3b41.bindPopup(popup_5def794fbb554355bbfb82981d158e09)
+        ;
+
+        
+    
+    
+                marker_b494c94663647eb4e0366b7bad4f3b41.setIcon(icon_a8202fd97be67028d6dfb4c2f49df6fa);
+            
+    
+            var marker_2275d0158fe8e1829f4d41bcf89bfc96 = L.marker(
+                [0.51356844442644, 108.486483217897],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_38665570f0181f7b20758daca55ad75d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a05bd68b4ba84aa67f49bcf48399517d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_36b2035e03a6f0fb18cf104491b54427 = $(`<div id="html_36b2035e03a6f0fb18cf104491b54427" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Selat Karimata Bagian Utara</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 70 kasus                 </span>             </div>             </div>`)[0];
+                popup_a05bd68b4ba84aa67f49bcf48399517d.setContent(html_36b2035e03a6f0fb18cf104491b54427);
+            
+        
+
+        marker_2275d0158fe8e1829f4d41bcf89bfc96.bindPopup(popup_a05bd68b4ba84aa67f49bcf48399517d)
+        ;
+
+        
+    
+    
+                marker_2275d0158fe8e1829f4d41bcf89bfc96.setIcon(icon_38665570f0181f7b20758daca55ad75d);
+            
+    
+            var marker_d7515686fc59cb88237511e9d1a007d3 = L.marker(
+                [-7.512981903288312, 105.47095070307715],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_0db71c3a3ef0083de8212d282d04dcee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9cb5d4587de70de854a42a07c3fde890 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_49c4ce4ce5e258e6e1367243f927d0d7 = $(`<div id="html_49c4ce4ce5e258e6e1367243f927d0d7" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Selatan Banten</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 48 kasus                 </span>             </div>             </div>`)[0];
+                popup_9cb5d4587de70de854a42a07c3fde890.setContent(html_49c4ce4ce5e258e6e1367243f927d0d7);
+            
+        
+
+        marker_d7515686fc59cb88237511e9d1a007d3.bindPopup(popup_9cb5d4587de70de854a42a07c3fde890)
+        ;
+
+        
+    
+    
+                marker_d7515686fc59cb88237511e9d1a007d3.setIcon(icon_0db71c3a3ef0083de8212d282d04dcee);
+            
+    
+            var marker_20f6cb0428c3b40dfe28999a974f0949 = L.marker(
+                [-8.523302217795088, 109.54366545877124],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_f3627cd299a355686c8e6c2e6ed3ad0d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dd62e9c0e2f875d48a94b995ebaf472a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_138d1819200e15b31f732734708b62a3 = $(`<div id="html_138d1819200e15b31f732734708b62a3" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Selatan Jawa Tengah</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 3 kasus                 </span>             </div>             </div>`)[0];
+                popup_dd62e9c0e2f875d48a94b995ebaf472a.setContent(html_138d1819200e15b31f732734708b62a3);
+            
+        
+
+        marker_20f6cb0428c3b40dfe28999a974f0949.bindPopup(popup_dd62e9c0e2f875d48a94b995ebaf472a)
+        ;
+
+        
+    
+    
+                marker_20f6cb0428c3b40dfe28999a974f0949.setIcon(icon_f3627cd299a355686c8e6c2e6ed3ad0d);
+            
+    
+            var marker_2582a6ee8c70a99bafe246279415f9af = L.marker(
+                [-8.78519646147534, 110.5109131005667],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_be2e88da5d09db01aeac78d9629822d7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_aef74f4633074e528379d3d5ef163aba = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_682ce254fb43c2082b37484b6ebf05a3 = $(`<div id="html_682ce254fb43c2082b37484b6ebf05a3" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Selatan DI Yogyakarta</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 1 kasus                 </span>             </div>             </div>`)[0];
+                popup_aef74f4633074e528379d3d5ef163aba.setContent(html_682ce254fb43c2082b37484b6ebf05a3);
+            
+        
+
+        marker_2582a6ee8c70a99bafe246279415f9af.bindPopup(popup_aef74f4633074e528379d3d5ef163aba)
+        ;
+
+        
+    
+    
+                marker_2582a6ee8c70a99bafe246279415f9af.setIcon(icon_be2e88da5d09db01aeac78d9629822d7);
+            
+    
+            var marker_1cd4dbaad4608f77fc771ff20dd18296 = L.marker(
+                [-9.03288613518019, 115.02291267979504],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_a10021c4966282dcdd9970f6909c40dd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_14fad7835fcbf4167d54cfbad9db530b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0c7153cf1223f589102800ae5fbadd32 = $(`<div id="html_0c7153cf1223f589102800ae5fbadd32" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Selatan Bali</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 1 kasus                 </span>             </div>             </div>`)[0];
+                popup_14fad7835fcbf4167d54cfbad9db530b.setContent(html_0c7153cf1223f589102800ae5fbadd32);
+            
+        
+
+        marker_1cd4dbaad4608f77fc771ff20dd18296.bindPopup(popup_14fad7835fcbf4167d54cfbad9db530b)
+        ;
+
+        
+    
+    
+                marker_1cd4dbaad4608f77fc771ff20dd18296.setIcon(icon_a10021c4966282dcdd9970f6909c40dd);
+            
+    
+            var marker_3110549e1a87ce0a942add5ba052ddba = L.marker(
+                [-9.533659750623807, 117.48794554417576],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_242b16ea8d9cd18f0bb54faca9ca31bd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c48c1196fad6b9d9ecf079fdc9555154 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_20c7259e9ac152a0443a52a81777194b = $(`<div id="html_20c7259e9ac152a0443a52a81777194b" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Hindia Selatan NTB</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 6 kasus                 </span>             </div>             </div>`)[0];
+                popup_c48c1196fad6b9d9ecf079fdc9555154.setContent(html_20c7259e9ac152a0443a52a81777194b);
+            
+        
+
+        marker_3110549e1a87ce0a942add5ba052ddba.bindPopup(popup_c48c1196fad6b9d9ecf079fdc9555154)
+        ;
+
+        
+    
+    
+                marker_3110549e1a87ce0a942add5ba052ddba.setIcon(icon_242b16ea8d9cd18f0bb54faca9ca31bd);
+            
+    
+            var marker_5183d950cbc0e3559333cadb76cd212e = L.marker(
+                [-5.7510476649363405, 108.01399997598541],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_17d2191b5bf378ea1a95b24b27615b47 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d1eb6f024a7f301885a970cbb5443d79 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e6e02b8f2d74a96bbc990faba0b6ec57 = $(`<div id="html_e6e02b8f2d74a96bbc990faba0b6ec57" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Jawa Bagian Barat</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 26 kasus                 </span>             </div>             </div>`)[0];
+                popup_d1eb6f024a7f301885a970cbb5443d79.setContent(html_e6e02b8f2d74a96bbc990faba0b6ec57);
+            
+        
+
+        marker_5183d950cbc0e3559333cadb76cd212e.bindPopup(popup_d1eb6f024a7f301885a970cbb5443d79)
+        ;
+
+        
+    
+    
+                marker_5183d950cbc0e3559333cadb76cd212e.setIcon(icon_17d2191b5bf378ea1a95b24b27615b47);
+            
+    
+            var marker_b37c457d8b9ffbb72960d4dc1d6b5e76 = L.marker(
+                [-8.294305025622537, 118.51846142509899],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_d6cc850741a06205ad7ac91f9b57141a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_06b182f9375d6507beb7a4e65d9a3029 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_67b1f60238ad85383170876b45956db2 = $(`<div id="html_67b1f60238ad85383170876b45956db2" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Sumbawa</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 14 kasus                 </span>             </div>             </div>`)[0];
+                popup_06b182f9375d6507beb7a4e65d9a3029.setContent(html_67b1f60238ad85383170876b45956db2);
+            
+        
+
+        marker_b37c457d8b9ffbb72960d4dc1d6b5e76.bindPopup(popup_06b182f9375d6507beb7a4e65d9a3029)
+        ;
+
+        
+    
+    
+                marker_b37c457d8b9ffbb72960d4dc1d6b5e76.setIcon(icon_d6cc850741a06205ad7ac91f9b57141a);
+            
+    
+            var marker_35fefd9ddb8e65c7932d1290bec54f31 = L.marker(
+                [1.534285192018981, 118.02759999115463],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_d2d386e3c93ea3f634253faab4c7119e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dc0f6b09c66945c65f8af5503b26c3be = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_aa2a09b0960ddd58046bebb67b4f5366 = $(`<div id="html_aa2a09b0960ddd58046bebb67b4f5366" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Selat Makassar Bagian Utara</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 57 kasus                 </span>             </div>             </div>`)[0];
+                popup_dc0f6b09c66945c65f8af5503b26c3be.setContent(html_aa2a09b0960ddd58046bebb67b4f5366);
+            
+        
+
+        marker_35fefd9ddb8e65c7932d1290bec54f31.bindPopup(popup_dc0f6b09c66945c65f8af5503b26c3be)
+        ;
+
+        
+    
+    
+                marker_35fefd9ddb8e65c7932d1290bec54f31.setIcon(icon_d2d386e3c93ea3f634253faab4c7119e);
+            
+    
+            var marker_91b8ec70c85b88210cc9cb3e677cb762 = L.marker(
+                [-0.5270951928035895, 117.9532100243904],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_235164514c785fbf7152cb3c35eb013a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_628b4fe636a210abad5ea91ce61e5dd7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_fa16355cb86aae0e846854d622cdb57e = $(`<div id="html_fa16355cb86aae0e846854d622cdb57e" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Selat Makassar Bagian Tengah</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 15 kasus                 </span>             </div>             </div>`)[0];
+                popup_628b4fe636a210abad5ea91ce61e5dd7.setContent(html_fa16355cb86aae0e846854d622cdb57e);
+            
+        
+
+        marker_91b8ec70c85b88210cc9cb3e677cb762.bindPopup(popup_628b4fe636a210abad5ea91ce61e5dd7)
+        ;
+
+        
+    
+    
+                marker_91b8ec70c85b88210cc9cb3e677cb762.setIcon(icon_235164514c785fbf7152cb3c35eb013a);
+            
+    
+            var marker_3e5cb95700b453a5cb46e917769e06a5 = L.marker(
+                [3.981545304805908, 124.47677408759758],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_7d1413885f11389e03e5cbd7d170d041 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bcf48bb76a1cbbcb5993f618503f9a74 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c334e8d28cea479fa09c77eb76d89ca1 = $(`<div id="html_c334e8d28cea479fa09c77eb76d89ca1" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Sulawesi Bagian Timur</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 17 kasus                 </span>             </div>             </div>`)[0];
+                popup_bcf48bb76a1cbbcb5993f618503f9a74.setContent(html_c334e8d28cea479fa09c77eb76d89ca1);
+            
+        
+
+        marker_3e5cb95700b453a5cb46e917769e06a5.bindPopup(popup_bcf48bb76a1cbbcb5993f618503f9a74)
+        ;
+
+        
+    
+    
+                marker_3e5cb95700b453a5cb46e917769e06a5.setIcon(icon_7d1413885f11389e03e5cbd7d170d041);
+            
+    
+            var marker_60cce87d4ff65cc754f28a376f5fc32f = L.marker(
+                [3.9710982843586327, 120.54429097143351],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_13eddcb4e1cd271c8f71dd652c357b56 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b2813b75b0f084cb69b6b72a1dad77e8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5f67e2413bd55bc888848f0dcd940043 = $(`<div id="html_5f67e2413bd55bc888848f0dcd940043" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Sulawesi Bagian Barat</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 16 kasus                 </span>             </div>             </div>`)[0];
+                popup_b2813b75b0f084cb69b6b72a1dad77e8.setContent(html_5f67e2413bd55bc888848f0dcd940043);
+            
+        
+
+        marker_60cce87d4ff65cc754f28a376f5fc32f.bindPopup(popup_b2813b75b0f084cb69b6b72a1dad77e8)
+        ;
+
+        
+    
+    
+                marker_60cce87d4ff65cc754f28a376f5fc32f.setIcon(icon_13eddcb4e1cd271c8f71dd652c357b56);
+            
+    
+            var marker_0a29dace3f51cafbcd420e108a31d4ae = L.marker(
+                [4.037636762647267, 122.48146778807985],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_a4cc989f043bdf3f7a8b41250bd58fc6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_faeaa02a0dfbf6e162cc8209638d20d0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_916c8461ffb46218180403bcc6d6ccc3 = $(`<div id="html_916c8461ffb46218180403bcc6d6ccc3" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Sulawesi Bagian Tengah</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 1 kasus                 </span>             </div>             </div>`)[0];
+                popup_faeaa02a0dfbf6e162cc8209638d20d0.setContent(html_916c8461ffb46218180403bcc6d6ccc3);
+            
+        
+
+        marker_0a29dace3f51cafbcd420e108a31d4ae.bindPopup(popup_faeaa02a0dfbf6e162cc8209638d20d0)
+        ;
+
+        
+    
+    
+                marker_0a29dace3f51cafbcd420e108a31d4ae.setIcon(icon_a4cc989f043bdf3f7a8b41250bd58fc6);
+            
+    
+            var marker_46e60d81865055a3163d0bc763e1773d = L.marker(
+                [3.015543866529488, 127.98956319010607],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_43976027a13e6c2d112d25c5ff0d4b64 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d0ba48d92fffee0fa2aef15db44c574b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_67b4e089837f074af6b906a9bf417a02 = $(`<div id="html_67b4e089837f074af6b906a9bf417a02" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Pasifik Utara Maluku</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 8 kasus                 </span>             </div>             </div>`)[0];
+                popup_d0ba48d92fffee0fa2aef15db44c574b.setContent(html_67b4e089837f074af6b906a9bf417a02);
+            
+        
+
+        marker_46e60d81865055a3163d0bc763e1773d.bindPopup(popup_d0ba48d92fffee0fa2aef15db44c574b)
+        ;
+
+        
+    
+    
+                marker_46e60d81865055a3163d0bc763e1773d.setIcon(icon_43976027a13e6c2d112d25c5ff0d4b64);
+            
+    
+            var marker_20a94c74a49db860cd8281198180055c = L.marker(
+                [1.5414547589740544, 131.99588518525874],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_15e774ac6320696a283073fcc0fa6fa8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c02611c59517a2c47f95e5ea1489f0d9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_034cd597b9940bd174afd07cf8145500 = $(`<div id="html_034cd597b9940bd174afd07cf8145500" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Samudra Pasifik Utara Papua Barat Daya</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 5 kasus                 </span>             </div>             </div>`)[0];
+                popup_c02611c59517a2c47f95e5ea1489f0d9.setContent(html_034cd597b9940bd174afd07cf8145500);
+            
+        
+
+        marker_20a94c74a49db860cd8281198180055c.bindPopup(popup_c02611c59517a2c47f95e5ea1489f0d9)
+        ;
+
+        
+    
+    
+                marker_20a94c74a49db860cd8281198180055c.setIcon(icon_15e774ac6320696a283073fcc0fa6fa8);
+            
+    
+            var marker_a7eaaff6714bf5b69e010680bdb1e9ff = L.marker(
+                [-7.023511983350195, 132.9746627507694],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_12bd34b16f46c795616eadea0e27a335 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_816a897b79abfe71240dbdea98c98df1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a4d324c801f306c96ae5b8a62f45c641 = $(`<div id="html_a4d324c801f306c96ae5b8a62f45c641" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Arafuru Bagian Barat</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 29 kasus                 </span>             </div>             </div>`)[0];
+                popup_816a897b79abfe71240dbdea98c98df1.setContent(html_a4d324c801f306c96ae5b8a62f45c641);
+            
+        
+
+        marker_a7eaaff6714bf5b69e010680bdb1e9ff.bindPopup(popup_816a897b79abfe71240dbdea98c98df1)
+        ;
+
+        
+    
+    
+                marker_a7eaaff6714bf5b69e010680bdb1e9ff.setIcon(icon_12bd34b16f46c795616eadea0e27a335);
+            
+    
+            var marker_e3d55dfa557b2d79db09aec16438b5e0 = L.marker(
+                [-6.993863186583685, 138.47627416085228],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_100ab8e9e6e2ba25d55d7a603395a485 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d05e937cd184d92c51f220d8eb95e550 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a31ada606035255da9748c68338a2c47 = $(`<div id="html_a31ada606035255da9748c68338a2c47" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>Laut Arafuru Bagian Timur</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 19 kasus                 </span>             </div>             </div>`)[0];
+                popup_d05e937cd184d92c51f220d8eb95e550.setContent(html_a31ada606035255da9748c68338a2c47);
+            
+        
+
+        marker_e3d55dfa557b2d79db09aec16438b5e0.bindPopup(popup_d05e937cd184d92c51f220d8eb95e550)
+        ;
+
+        
+    
+    
+                marker_e3d55dfa557b2d79db09aec16438b5e0.setIcon(icon_100ab8e9e6e2ba25d55d7a603395a485);
+            
+    
+            var marker_d7507ec7fa9ce784e57c852dfd8eb858 = L.marker(
+                [1.508458599022354, 134.03978228836024],
+                {
+}
+            ).addTo(map_7141e114354a2022837202adb9530138);
+        
+    
+            var icon_b14c3539c95d9af450c75665006288fd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9d65fc58ce615fd03d359481ce3e86a2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9bdf60371bef84f2824f91ee2905b9a8 = $(`<div id="html_9bdf60371bef84f2824f91ee2905b9a8" style="width: 100.0%; height: 100.0%;">             <div style='font-family: Arial, sans-serif; width: 180px;'>                 <h6 style='margin: 0 0 5px 0; color: #1565c0;'><b>samudra pasifik utara papua</b></h6>                 <hr style='margin: 5px 0;'>                 <span style='font-size: 12px;'>                     <b>Klaster:</b> Cluster 3<br>                     <b>Kategori:</b> Kerawanan Sedang<br>                     <b>Total Kejadian:</b> 38 kasus                 </span>             </div>             </div>`)[0];
+                popup_9d65fc58ce615fd03d359481ce3e86a2.setContent(html_9bdf60371bef84f2824f91ee2905b9a8);
+            
+        
+
+        marker_d7507ec7fa9ce784e57c852dfd8eb858.bindPopup(popup_9d65fc58ce615fd03d359481ce3e86a2)
+        ;
+
+        
+    
+    
+                marker_d7507ec7fa9ce784e57c852dfd8eb858.setIcon(icon_b14c3539c95d9af450c75665006288fd);
+            
+</script>
+</html>

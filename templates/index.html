@@ -1,0 +1,239 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card border-0 shadow-sm rounded-3 mb-3 overflow-hidden position-relative" style="background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);">
+    <div class="card-body p-4 text-white position-relative" style="z-index: 2;">
+        <div class="row align-items-center">
+            <div class="col-lg-9 text-start">
+                <span class="badge bg-info text-dark fw-semibold px-2 py-1 rounded-pill mb-2 text-uppercase tracking-wider" style="font-size: 10px;">Pusat Kendali Analisis</span>
+                <h1 class="fs-3 fw-bold mb-2 text-white">
+                    Sistem Analisis Keamanan Laut
+                </h1>
+                <p class="small opacity-75 mb-0" style="line-height: 1.6; max-width: 650px;">
+                    Platform komputasi cerdas berbasis Flask Python untuk mengidentifikasi, mengelompokkan, dan memetakan pola kerawanan wilayah perairan menggunakan metode K-Means Clustering.
+                </p>
+            </div>
+            <div class="col-lg-3 text-center d-none d-lg-block opacity-25">
+                <i class="fas fa-ship" style="font-size: 100px;"></i>
+            </div>
+        </div>
+    </div>
+    <div class="position-absolute top-0 end-0 translate-middle-y bg-info opacity-10 rounded-circle" style="width: 200px; height: 200px; filter: blur(40px);"></div>
+</div>
+
+{% if not show_dashboard %}
+<!-- RINGKASAN BELUM TERSEDIA: Dibuat lebih tipis dan hemat ruang -->
+<div class="card border-0 shadow-sm rounded-3 bg-light-subtle p-3 mb-3 border-start border-4 border-info">
+    <div class="d-flex align-items-center gap-3">
+        <div class="icon-box-mini bg-info bg-opacity-10 text-info rounded-3 flex-shrink-0">
+            <i class="fas fa-chart-line"></i>
+        </div>
+        <div>
+            <h6 class="fw-bold mb-0 text-dark" style="font-size: 13.5px;">Ringkasan Eksekutif Belum Tersedia</h6>
+            <p class="text-muted mb-0 plain-small">Sistem siap memproses data. Silakan pilih menu di panel navigasi samping untuk memulai visualisasi analisis.</p>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if show_dashboard %}
+<!-- KARTU STATISTIK (DASHBOARD-CARD): Ukuran padding diturunkan ke p-3, ikon diperkecil -->
+<div class="row g-3 mb-3">
+    <div class="col-lg-3 col-md-6">
+        <div class="card border-0 shadow-sm rounded-3 h-100 dashboard-card border-bottom border-4 border-primary">
+            <div class="card-body text-center p-3">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary mx-auto mb-2">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h6 class="text-muted fw-bold text-uppercase card-meta-title">Total Data Berkas</h6>
+                <h3 class="fw-bold text-primary mb-0">{{ total_data }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="card border-0 shadow-sm rounded-3 h-100 dashboard-card border-bottom border-4 border-danger">
+            <div class="card-body text-center p-3">
+                <div class="icon-box bg-danger bg-opacity-10 text-danger mx-auto mb-2">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h6 class="text-muted fw-bold text-uppercase card-meta-title">Klaster Terbentuk</h6>
+                <h3 class="fw-bold text-danger mb-0">{{ total_cluster }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="card border-0 shadow-sm rounded-3 h-100 dashboard-card border-bottom border-4 border-success">
+            <div class="card-body text-center p-3">
+                <div class="icon-box bg-success bg-opacity-10 text-success mx-auto mb-2">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+                <h6 class="text-muted fw-bold text-uppercase card-meta-title">Total Pelanggaran</h6>
+                <h3 class="fw-bold text-success mb-0">{{ total_pelanggaran }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="card border-0 shadow-sm rounded-3 h-100 dashboard-card border-bottom border-4 border-warning">
+            <div class="card-body text-center p-3 d-flex flex-column justify-content-center">
+                <div class="icon-box bg-warning bg-opacity-10 text-warning mx-auto mb-2">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h6 class="text-muted fw-bold text-uppercase card-meta-title">Mesin Komputasi</h6>
+                <h5 class="fw-bold text-warning mb-0 mt-1">K-Means Engine</h5>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- SEKSI DETAIL: Pilar Inti & Alur Sistem -->
+<div class="row g-3 mb-3">
+    <div class="col-xl-7 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-3 h-100">
+            <div class="card-header bg-transparent border-0 pt-3 px-3 pb-0">
+                <h6 class="fw-bold text-dark mb-0">
+                    <i class="fas fa-layer-group text-primary me-2"></i>Pilar Inti Pemrosesan
+                </h6>
+                <p class="text-muted plain-small mb-2">Arsitektur logika analisis spasial perairan.</p>
+            </div>
+            <div class="card-body px-3 pb-3 pt-1">
+                <div class="row g-2">
+                    <div class="col-12">
+                        <div class="p-2.5 bg-light rounded-3 d-flex align-items-start gap-2.5 border border-light-subtle">
+                            <div class="p-2 bg-primary bg-opacity-10 text-primary rounded-3 flex-shrink-0" style="font-size: 13px;">
+                                <i class="fas fa-anchor"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0.5 text-dark" style="font-size: 12.5px;">Data Spasial Keamanan Laut</h6>
+                                <p class="text-muted mb-0 plain-small">Pemetaan log kejadian terstruktur berdasarkan parameter titik koordinat (Latitude & Longitude) wilayah perairan Indonesia.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="p-2.5 bg-light rounded-3 d-flex align-items-start gap-2.5 border border-light-subtle">
+                            <div class="p-2 bg-danger bg-opacity-10 text-danger rounded-3 flex-shrink-0" style="font-size: 13px;">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0.5 text-dark" style="font-size: 12.5px;">K-Means Clustering Engine</h6>
+                                <p class="text-muted mb-0 plain-small">Segmentasi otomatis tingkat kerawanan wilayah menggunakan kalkulasi matematis *Euclidean Distance* pada server backend.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-5 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-3 h-100">
+            <div class="card-header bg-transparent border-0 pt-3 px-3 pb-0">
+                <h6 class="fw-bold text-dark mb-0">
+                    <i class="fas fa-tasks text-success me-2"></i>Alur Analisis Sistem
+                </h6>
+                <p class="text-muted plain-small mb-2">Langkah operasional pemrosesan dokumen log.</p>
+            </div>
+            <div class="card-body px-3 pb-3 pt-1">
+                <div class="timeline">
+                    <div class="timeline-item d-flex gap-2.5 mb-2.5">
+                        <div class="timeline-step text-white bg-primary fw-bold rounded-circle d-flex align-items-center justify-content-center">1</div>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-dark" style="font-size: 12.5px;">Upload Dokumen</h6>
+                            <p class="text-muted mb-0 plain-small">Unggah berkas log mentah melalui menu navigasi samping.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item d-flex gap-2.5 mb-2.5">
+                        <div class="timeline-step text-white bg-secondary fw-bold rounded-circle d-flex align-items-center justify-content-center">2</div>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-dark" style="font-size: 12.5px;">Data Cleansing</h6>
+                            <p class="text-muted mb-0 plain-small">Pra-pemrosesan data kosong atau tidak valid otomatis.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item d-flex gap-2.5 mb-2.5">
+                        <div class="timeline-step text-white bg-warning fw-bold rounded-circle d-flex align-items-center justify-content-center">3</div>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-dark" style="font-size: 12.5px;">Eksekusi Klasterisasi</h6>
+                            <p class="text-muted mb-0 plain-small">Pemrosesan algoritma K-Means & optimasi zonasi.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item d-flex gap-2.5">
+                        <div class="timeline-step text-white bg-success fw-bold rounded-circle d-flex align-items-center justify-content-center">4</div>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-dark" style="font-size: 12.5px;">Visualisasi & Export</h6>
+                            <p class="text-muted mb-0 plain-small">Peta spasial interaktif siap digunakan sebagai acuan patroli.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Mengurangi ukuran komponen agar compact */
+    .dashboard-card {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.06) !important;
+    }
+    .card-meta-title {
+        font-size: 10px !important;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+    }
+    .icon-box {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+    .icon-box-mini {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+    }
+    .plain-small {
+        font-size: 11.5px !important;
+        line-height: 1.4;
+    }
+    .p-2\.5 {
+        padding: 10px !important;
+    }
+    .gap-2\.5 {
+        gap: 10px !important;
+    }
+    .timeline {
+        position: relative;
+        padding-left: 2px;
+    }
+    .timeline-step {
+        width: 24px; 
+        height: 24px; 
+        font-size: 11px;
+        flex-shrink: 0;
+    }
+    .timeline-item {
+        position: relative;
+    }
+    .timeline-item:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        left: 12px;
+        top: 24px;
+        bottom: -12px;
+        width: 1.5px;
+        background-color: #f1f5f9;
+    }
+</style>
+
+{% endblock %}

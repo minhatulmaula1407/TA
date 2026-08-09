@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Analisis Keamanan Laut</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            font-family: 'Poppins', sans-serif;
+        }
+        body{
+            background: #f4f7fb;
+            overflow-x: hidden;
+            font-size: 13px; /* Skala teks dasar yang ideal dan tidak melar */
+        }
+
+        /* SIDEBAR (Ramping & Profesional) */
+        #sidebar{
+            width: 240px; 
+            min-height: 100vh;
+            background: linear-gradient(180deg, #0f172a, #1e293b);
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(0,0,0,0.08);
+        }
+        .sidebar-title{
+            font-size: 14px; 
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: 0.3px;
+        }
+        .sidebar-menu a{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px; 
+            margin-bottom: 4px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 12.5px; 
+            font-weight: 500;
+        }
+        .sidebar-menu a:hover{
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            transform: translateX(3px);
+        }
+        .sidebar-menu a.active{
+            background: #0d6efd;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(13, 110, 253, 0.2);
+        }
+
+        /* KONTEN UTAMA */
+        #content{
+            margin-left: 240px; 
+            min-height: 100vh;
+            width: calc(100% - 240px);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .main-content-wrapper {
+            max-width: 1200px; 
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* TOP NAVBAR */
+        .top-navbar{
+            background: #ffffff;
+            padding: 8px 20px; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            height: 54px; 
+            display: flex;
+            align-items: center;
+        }
+        .top-navbar > .d-flex {
+            width: 100%;
+        }
+        .user-box{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .user-icon{
+            width: 32px; 
+            height: 32px; 
+            border-radius: 50%;
+            background: #0d6efd;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        /* CARD INDUK KUSTOM */
+        .custom-card{
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            background: #fff;
+        }
+
+        footer{
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVITAS MOBILE */
+        @media(max-width: 992px){
+            #sidebar{
+                margin-left: -240px;
+            }
+            #sidebar.active{
+                margin-left: 0;
+            }
+            #content{
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="d-flex">
+    <nav id="sidebar" class="text-white">
+        <div class="p-3 border-bottom border-secondary border-opacity-25 d-flex align-items-center gap-2" style="height: 54px;">
+            <i class="fas fa-shield-alt text-primary fs-6"></i>
+            <h4 class="sidebar-title m-0">Sistem Analisis<br><span class="text-white-50" style="font-size: 10px; font-weight: 400;">Keamanan Laut</span></h4>
+        </div>
+        <div class="px-2 py-3 sidebar-menu">
+            <a href="{{ url_for('index') }}" class="{% if request.path == url_for('index') %}active{% endif %}">
+                <i class="fas fa-home" style="width: 16px;"></i> Dashboard
+            </a>
+            <a href="{{ url_for('upload_file') }}" class="{% if request.path == url_for('upload_file') %}active{% endif %}">
+                <i class="fas fa-upload" style="width: 16px;"></i> Upload Data
+            </a>
+            <a href="{{ url_for('show_data') }}" class="{% if request.path == url_for('show_data') %}active{% endif %}">
+                <i class="fas fa-table" style="width: 16px;"></i> Data Excel
+            </a>
+            <a href="{{ url_for('show_result_page') }}" class="{% if request.path == url_for('show_result_page') or request.path == url_for('cluster') %}active{% endif %}">
+                <i class="fas fa-chart-pie" style="width: 16px;"></i> Clustering
+            </a>
+            <a href="{{ url_for('about') }}" class="{% if request.path == url_for('about') %}active{% endif %}">
+                <i class="fas fa-info-circle" style="width: 16px;"></i> Tentang Sistem
+            </a>
+            <hr class="border-secondary border-opacity-25 my-2">
+            <a href="{{ url_for('logout') }}" class="text-warning">
+                <i class="fas fa-sign-out-alt" style="width: 16px;"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <div id="content">
+        <div class="top-navbar">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-sm btn-primary d-lg-none" id="toggleSidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div>
+                        <h6 class="fw-bold mb-0" style="font-size: 13.5px;">
+                            {% if request.path == url_for('show_result_page') or request.path == url_for('cluster') %}Hasil Klasterisasi K-Means
+                            {% elif request.path == url_for('upload_file') %}Upload Berkas Laporan
+                            {% elif request.path == url_for('show_data') %}Database Log Pelanggaran
+                            {% elif request.path == url_for('about') %}Informasi Platform
+                            {% else %}Dashboard Analisis{% endif %}
+                        </h6>
+                        <small class="text-muted" style="font-size: 10.5px;">Sistem Keamanan Laut</small>
+                    </div>
+                </div>
+
+                <div class="user-box">
+                    <div class="text-end d-none d-sm-block" style="line-height: 1.1;">
+                        <div class="fw-semibold" style="font-size: 12px;">Administrator</div>
+                        <small class="text-success" style="font-size: 10px;"><i class="fas fa-circle" style="font-size: 7px;"></i> Sistem Aktif</small>
+                    </div>
+                    <div class="user-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content-wrapper p-3 flex-grow-1">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm border-0 py-2 px-3 mb-2.5 rounded-3" style="font-size: 12.5px;" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" style="padding: 0.7rem 0.9rem; font-size: 9px;" data-bs-dismiss="alert"></button>
+                        </div>
+                    </fancy_div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}
+            <div class="card custom-card p-3">
+                <h5 class="fw-bold text-primary mb-1" style="font-size: 16px;">Selamat Datang</h5>
+                <p class="text-muted m-0" style="font-size: 12.5px; line-height: 1.5;">
+                    Sistem analisis data keamanan laut menggunakan algoritma K-Means berbasis web.
+                </p>
+            </div>
+            {% endblock %}
+        </div>
+
+        <footer class="text-center py-2.5 border-top border-light-subtle bg-white">
+            © 2026 Sistem Analisis Keamanan Laut Menggunakan Algoritma K-Means
+        </footer>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const toggleButton = document.getElementById("toggleSidebar");
+    const sidebar = document.getElementById("sidebar");
+
+    if (toggleButton && sidebar) {
+        toggleButton.addEventListener("click", function(e) {
+            e.stopPropagation();
+            sidebar.classList.toggle("active");
+        });
+
+        document.addEventListener("click", function(e) {
+            if (sidebar.classList.contains("active") && !sidebar.contains(e.target) && e.target !== toggleButton) {
+                sidebar.classList.remove("active");
+            }
+        });
+    }
+</script>
+</body>
+</html>

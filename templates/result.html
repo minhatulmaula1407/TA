@@ -1,0 +1,718 @@
+{% extends "layout.html" %} {% block content %}
+<div class="card border-0 shadow-lg rounded-4 mb-4 overflow-hidden">
+  <div
+    class="card-body p-5 text-white"
+    style="background: linear-gradient(135deg, #0d47a1, #1565c0, #42a5f5)"
+  >
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h1 class="fw-bold mb-3">
+          <i class="fas fa-chart-pie me-2"></i> Hasil Klasterisasi K-Means
+        </h1>
+        <p class="mb-0" style="font-size: 18px; line-height: 1.8">
+          Analisis Pemetaan Wilayah Keamanan Laut berdasarkan tingkat
+          pelanggaran menggunakan algoritma K-Means dengan Optimasi Metode
+          Elbow.
+        </p>
+      </div>
+      <div class="col-lg-4 text-center d-none d-lg-block">
+        <i class="fas fa-ship" style="font-size: 120px; opacity: 0.2"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-4 col-md-6">
+    <div class="card border-0 shadow-sm rounded-4 h-100 dashboard-card">
+      <div class="card-body text-center p-4">
+        <div
+          class="icon-box bg-primary bg-opacity-10 text-primary mx-auto mb-3"
+        >
+          <i class="fas fa-layer-group"></i>
+        </div>
+        <h6 class="text-muted fw-semibold">Cluster Terbaik (K) via Elbow</h6>
+        <h1 class="fw-bold text-primary">{{ best_k }}</h1>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4 col-md-6">
+    <div class="card border-0 shadow-sm rounded-4 h-100 dashboard-card">
+      <div class="card-body text-center p-4">
+        <div
+          class="icon-box bg-success bg-opacity-10 text-success mx-auto mb-3"
+        >
+          <i class="fas fa-database"></i>
+        </div>
+        <h6 class="text-muted fw-semibold">Total Data Wilayah</h6>
+        <h1 class="fw-bold text-success">{{ clustered_data|length }}</h1>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4 col-md-12">
+    <div class="card border-0 shadow-sm rounded-4 h-100 dashboard-card">
+      <div class="card-body text-center p-4">
+        <div class="icon-box bg-danger bg-opacity-10 text-danger mx-auto mb-3">
+          <i class="fas fa-triangle-exclamation"></i>
+        </div>
+        <h6 class="text-muted fw-semibold">Total Pelanggaran</h6>
+        <h2 class="fw-bold text-danger">
+          {{ "{:,.0f}".format(total_pelanggaran) }}
+        </h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-xl-7 col-lg-12">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div
+        class="card-header text-white rounded-top-4"
+        style="background: #1565c0"
+      >
+        <h5 class="fw-bold mb-0">
+          <i class="fas fa-chart-line me-2"></i> Nilai Klasterisasi
+        </h5>
+      </div>
+      <div class="card-body table-responsive">
+        <table class="table table-hover align-middle mb-3">
+          <thead class="table-light text-center">
+            <tr>
+              <th>Jumlah Cluster (K)</th>
+              <th>Inertia (WCSS)</th>
+              <th>Davies-Bouldin Index (DBI)</th>
+              <th>Silhouette Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in evaluations %}
+            <tr
+              class="text-center {% if row.k == best_k %}table-primary fw-bold{% endif %}"
+            >
+              <td>{{ row.k }}</td>
+              <td>{{ row.inertia }}</td>
+              <td>{{ row.dbi }}</td>
+              <td>
+                <span
+                  class="badge {% if row.k == best_k %}bg-success{% else %}bg-secondary{% endif %} p-2"
+                >
+                  {{ row.silhouette }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <small class="text-muted"
+          >* <b>Metode Elbow</b> mencari sudut kelengkungan (siku) tertajam dari
+          penurunan nilai <b>Inertia</b> untuk mendeteksi struktur cluster
+          paling seimbang.</small
+        >
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-5 col-lg-12">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-header bg-white border-bottom p-3">
+        <h5 class="fw-bold mb-0 text-primary">
+          <i class="fas fa-chart-line me-2"></i> Grafik Siku (Elbow Method)
+        </h5>
+      </div>
+      <div class="card-body" style="height: 250px; position: relative">
+        <canvas id="elbowChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+  <div class="card-header bg-dark text-white rounded-top-4">
+    <h5 class="fw-bold mb-0">
+      <i class="fas fa-bullseye me-2"></i> Tabel Nilai Centroid Setiap Parameter
+    </h5>
+  </div>
+  <div class="card-body table-responsive">
+    <table
+      class="table table-bordered table-striped table-hover text-center align-middle mb-0"
+    >
+      <thead class="table-dark">
+        <tr>
+          <th class="text-start" style="width: 35%">Parameter</th>
+          {% for c_id in list_cluster_id %}
+          <th>Cluster {{ c_id }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in matriks_tabel_bab4 %}
+        <tr>
+          <td class="text-start"><b>{{ row.nama_parameter }}</b></td>
+          {% for c_id in list_cluster_id %}
+          <td class="fw-semibold text-primary">
+            {{ "%.2f"|format(row.nilai_per_cluster[c_id]) }}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+  <div class="card-header text-white rounded-top-4" style="background: #198754">
+    <h5 class="fw-bold mb-0">
+      <i class="fas fa-table me-2"></i> Ringkasan Karakteristik Cluster
+    </h5>
+  </div>
+  <div class="card-body table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-success text-center">
+        <tr>
+          <th>ID Cluster</th>
+          <th>Nama Label / Zona</th>
+          <th>Jumlah Data</th>
+          <th>Persentase</th>
+          <th>Daerah Dominan</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in summary %}
+        <tr class="text-center" id="row-cluster-{{ s.Cluster }}">
+          <td>
+            <span class="badge bg-secondary">Cluster {{ s.Cluster }}</span>
+          </td>
+          <td class="zona-td">
+            <span
+              class="badge p-2 px-3 zona-text fw-bold style-zona-badge"
+              data-zona-val="{{ s.Zona }}"
+            >
+              {{ s.Zona if s.Zona else "Belum Dinamai" }}
+            </span>
+          </td>
+          <td class="jumlah-text">{{ s.Jumlah_Data }} Wilayah</td>
+          <td class="persentase-text">{{ s.Persentase }}%</td>
+          <td>
+            <div class="d-flex align-items-center justify-content-center gap-2">
+              <div
+                class="dominan-text text-truncate text-start"
+                style="max-width: 160px"
+                title="{{ s.Daerah_Dominan }}"
+              >
+                {{ s.Daerah_Dominan }}
+              </div>
+              <button
+                type="button"
+                class="btn btn-xs btn-outline-primary btn-view-dominan py-0 px-2"
+                style="font-size: 11px"
+                data-cluster="{{ s.Cluster }}"
+                data-text="{{ s.Daerah_Dominan }}"
+              >
+                <i class="fas fa-eye"></i> View
+              </button>
+            </div>
+          </td>
+          <td>
+            <button
+              type="button"
+              class="btn btn-sm btn-warning btn-edit"
+              data-cluster="{{ s.Cluster }}"
+              data-zona="{{ s.Zona }}"
+              data-jumlah="{{ s.Jumlah_Data }}"
+              data-persentase="{{ s.Persentase }}"
+              data-dominan="{{ s.Daerah_Dominan }}"
+            >
+              <i class="fas fa-edit me-1"></i> Edit
+            </button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  id="editClusterModal"
+  tabindex="-1"
+  aria-labelledby="editClusterModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-warning text-dark">
+        <h5 class="modal-title" id="editClusterModalLabel">
+          <i class="fas fa-edit me-2"></i>Update Label
+          <span id="display_cluster_id" class="fw-bold"></span>
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <form id="formEditCluster">
+        <div class="modal-body">
+          <input type="hidden" id="edit_id_cluster" name="cluster_id" />
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Nama Label / Zona</label>
+
+            <select class="form-select" id="edit_zona" name="zona" required>
+              <option value="">-- Pilih Zona --</option>
+              <option value="Kerawanan Sangat Tinggi">
+                Kerawanan Sangat Tinggi
+              </option>
+              <option value="Kerawanan Tinggi">Kerawanan Tinggi</option>
+              <option value="Kerawanan Sedang">Kerawanan Sedang</option>
+              <option value="Kerawanan Rendah">Kerawanan Rendah</option>
+            </select>
+
+            <div class="form-text">
+              Pilih label zona sesuai hasil interpretasi cluster.
+            </div>
+          </div>
+
+          <input type="hidden" id="edit_jumlah" name="jumlah_data" />
+          <input type="hidden" id="edit_persentase" name="persentase" />
+          <input type="hidden" id="edit_dominan" name="daerah_dominan" />
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Batal
+          </button>
+          <button type="submit" class="btn btn-warning fw-bold">
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  id="viewDominanModal"
+  tabindex="-1"
+  aria-labelledby="viewDominanModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="viewDominanModalLabel">
+          <i class="fas fa-shield-halved me-2"></i> Rincian Kasus Dominan
+          <span id="popup_cluster_title"></span>
+        </h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body p-4 bg-light">
+        <div class="p-3 bg-white border rounded shadow-sm">
+          <h6 class="text-muted fw-semibold mb-2">
+            <i class="fas fa-circle-info text-primary me-1"></i> Jenis Kasus
+            Pemicu Utama:
+          </h6>
+          <p
+            class="mb-0 text-dark fw-bold"
+            id="popup_dominan_text"
+            style="font-size: 16px; white-space: pre-line; line-height: 1.6"
+          ></p>
+        </div>
+      </div>
+      <div class="modal-footer border-top-0 bg-light">
+        <button
+          type="button"
+          class="btn btn-secondary px-4 rounded-pill"
+          data-bs-dismiss="modal"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-header bg-white border-bottom p-3">
+        <h5 class="fw-bold mb-0 text-primary">
+          <i class="fas fa-chart-bar me-2"></i> Distribusi Data per Cluster
+        </h5>
+      </div>
+      <div class="card-body" style="height: 400px; position: relative">
+        <canvas id="clusterChart"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-header bg-white border-bottom p-3">
+        <h5 class="fw-bold mb-0 text-danger">
+          <i class="fas fa-chart-pie me-2"></i> Proporsi Zona Kerawanan
+        </h5>
+      </div>
+      <div class="card-body" style="height: 400px; position: relative">
+        <canvas id="zonaChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+  <div class="card-header text-white rounded-top-4" style="background: #0d6efd">
+    <h5 class="fw-bold mb-0">
+      <i class="fas fa-map-marked-alt me-2"></i> Visualisasi Geografis Cluster
+    </h5>
+  </div>
+  <div class="card-body p-0 overflow-hidden">
+    <iframe
+      src="{{ url_for('static',
+    filename='peta_cluster.html') }}?v={{ timestamp }}"
+      width="100%"
+      height="650"
+    >
+    </iframe>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+  <div class="card-header bg-dark text-white rounded-top-4">
+    <h5 class="fw-bold mb-0">
+      <i class="fas fa-list me-2"></i> Rincian Data Hasil Klasterisasi
+    </h5>
+  </div>
+  <div class="card-body table-responsive" style="max-height: 500px">
+    <table class="table table-sm table-hover align-middle">
+      <thead class="table-dark sticky-top text-center">
+        <tr>
+          <th>Daerah</th>
+          <th>Total Pelanggaran</th>
+          <th>Centroid Cluster</th>
+          <th>Label Zona</th>
+          <th>Cluster</th>
+        </tr>
+      </thead>
+      <tbody id="detilClusteredBody">
+        {% for row in clustered_data %}
+        <tr class="text-center" data-row-cluster="{{ row.Cluster }}">
+          <td>{{ row.Daerah }}</td>
+          <td>{{ row.TOTAL_PELANGGARAN }}</td>
+          <td>
+            <span class="fw-semibold text-muted">
+              {% if row.Centroid is defined and row.Centroid is number %} {{
+              row.Centroid|round(2) }} {% else %} {{ row.Centroid if
+              row.Centroid is defined else "-" }} {% endif %}
+            </span>
+          </td>
+          <td class="zona-label-detil">
+            <span
+              class="badge p-2 label-zona-text style-zona-badge"
+              data-zona-val="{{ row.Zona }}"
+            >
+              {{ row.Zona }}
+            </span>
+          </td>
+          <td>
+            <span class="badge bg-light text-dark border"
+              >C{{ row.Cluster }}</span
+            >
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="text-center mb-5">
+  <a
+    href="{{ url_for('download_result') }}"
+    class="btn btn-danger btn-lg px-5 rounded-pill shadow"
+  >
+    <i class="fas fa-file-excel me-2"></i> Download Laporan Pdf
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const elbowLabels = [{% for row in evaluations %} "K={{ row.k }}", {% endfor %}];
+  const inertiaData = [{% for row in evaluations %} {{ row.inertia }}, {% endfor %}];
+  const bestK = {{ best_k }};
+
+  const pointColors = [{% for row in evaluations %} "{% if row.k == best_k %}#dc3545{% else %}#0d6efd{% endif %}", {% endfor %}];
+  const pointRadius = [{% for row in evaluations %} {% if row.k == best_k %} 8 {% else %} 5 {% endif %}, {% endfor %}];
+
+  // --- 1. GRAFIK METODE ELBOW ---
+  new Chart(document.getElementById('elbowChart'), {
+      type: 'line',
+      data: {
+          labels: elbowLabels,
+          datasets: [{
+              label: 'Inertia (WSS)',
+              data: inertiaData,
+              borderColor: '#0d6efd',
+              backgroundColor: 'rgba(13, 110, 253, 0.05)',
+              borderWidth: 3,
+              fill: true,
+              tension: 0.2,
+              pointBackgroundColor: pointColors,
+              pointBorderColor: pointColors,
+              pointRadius: pointRadius,
+              pointHoverRadius: 10
+          }]
+      },
+      options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+              legend: { display: false },
+              tooltip: {
+                  callbacks: {
+                      label: function(context) {
+                          let label = context.dataset.label || '';
+                          if (label) label += ': ';
+                          label += parseFloat(context.parsed.y).toLocaleString('id-ID');
+
+                          let currentK = parseInt(elbowLabels[context.dataIndex].replace('K=', ''));
+                          if (currentK === bestK) {
+                              label += ' (Siku Terbaik ✔)';
+                          }
+                          return label;
+                      }
+                  }
+              }
+          },
+          scales: {
+              y: {
+                  beginAtZero: false,
+                  title: { display: true, text: 'Inertia Value', font: { weight: 'bold' } }
+              },
+              x: {
+                  title: { display: true, text: 'Jumlah Cluster', font: { weight: 'bold' } }
+              }
+          }
+      }
+  });
+
+  // --- 2. PALET WARNA KONSISTEN GLOBAL ---
+  const warnaZonaMapping = {
+      "Kerawanan Sangat Tinggi": "#dc3545",  // Merah
+      "Kerawanan Tinggi": "#ffc107",  // Kuning
+      "Kerawanan Sedang": "#20c997",  // Hijau Toska
+      "Kerawanan Rendah": "#0d6efd",          // Biru
+      "Default": "#6c757d"        // Abu-Abu jika belum dinamai
+  };
+
+  function applyBadgeStyles() {
+      document.querySelectorAll(".style-zona-badge").forEach(badge => {
+          const zonaName = badge.getAttribute("data-zona-val") ? badge.getAttribute("data-zona-val").trim() : "Default";
+          const warnaHex = warnaZonaMapping[zonaName] || warnaZonaMapping["Default"];
+          badge.style.backgroundColor = warnaHex;
+          badge.style.color = (zonaName === "Rawan Sedang") ? "#000000" : "#ffffff";
+      });
+  }
+
+  const clusterLabels = {{ cluster_chart.keys()|list|tojson }};
+  const clusterValues = {{ cluster_chart.values()|list|tojson }};
+
+  const initialClusterColors = [];
+  {% for s in summary %}
+      var z = "{{ s.Zona }}".trim();
+      initialClusterColors.push(warnaZonaMapping[z] || warnaZonaMapping["Default"]);
+  {% endfor %}
+
+  // --- 3. GRAFIK BATANG ---
+  const clusterChartObj = new Chart(document.getElementById('clusterChart'), {
+      type: 'bar',
+      data: {
+          labels: clusterLabels,
+          datasets: [{
+              label: 'Jumlah Wilayah',
+              data: clusterValues,
+              backgroundColor: initialClusterColors,
+              borderRadius: 8
+          }]
+      },
+      options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+      }
+  });
+
+  // --- 4. GRAFIK PIE ---
+  const zonaLabels = {{ zona_chart.keys()|list|tojson }};
+  const zonaValues = {{ zona_chart.values()|list|tojson }};
+  const zonaBackgroundColors = zonaLabels.map(zona => warnaZonaMapping[zona.trim()] || warnaZonaMapping["Default"]);
+
+  const zonaChartObj = new Chart(document.getElementById('zonaChart'), {
+      type: 'pie',
+      data: {
+          labels: zonaLabels,
+          datasets: [{
+              data: zonaValues,
+              backgroundColor: zonaBackgroundColors
+          }]
+      },
+      options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } }
+      }
+  });
+
+  // ==================================================
+  // LOGIKA INTERAKTIF EDIT MODAL & AKTIVITAS DOM (AJAX)
+  // ==================================================
+  document.addEventListener("DOMContentLoaded", function() {
+      const targetModal = new bootstrap.Modal(document.getElementById('editClusterModal'));
+      const dominanModal = new bootstrap.Modal(document.getElementById('viewDominanModal'));
+
+      applyBadgeStyles();
+
+      let zonaLamaSebelumEdit = "";
+
+      // Tombol khusus View Rincian Dominan Kasus
+      document.querySelectorAll(".btn-view-dominan").forEach(button => {
+          button.addEventListener("click", function() {
+              document.getElementById("popup_cluster_title").innerText = "(Cluster " + this.getAttribute("data-cluster") + ")";
+              document.getElementById("popup_dominan_text").innerText = this.getAttribute("data-text");
+              dominanModal.show();
+          });
+      });
+
+      // PERBAIKAN JAVASCRIPT: Memetakan id cluster ke header modal, menyembunyikan input data lainnya
+      document.querySelectorAll(".btn-edit").forEach(button => {
+          button.addEventListener("click", function() {
+              const clusterId = this.getAttribute("data-cluster");
+
+              document.getElementById("edit_id_cluster").value = clusterId;
+              document.getElementById("display_cluster_id").innerText = "(Cluster " + clusterId + ")";
+              document.getElementById("edit_zona").value = this.getAttribute("data-zona");
+
+              // Nilai di bawah disembunyikan lewat input type="hidden" agar muatan data AJAX tetap valid ke server backend
+              document.getElementById("edit_jumlah").value = this.getAttribute("data-jumlah");
+              document.getElementById("edit_persentase").value = this.getAttribute("data-persentase");
+              document.getElementById("edit_dominan").value = this.getAttribute("data-dominan");
+
+              zonaLamaSebelumEdit = this.getAttribute("data-zona") ? this.getAttribute("data-zona").trim() : "";
+
+              targetModal.show();
+          });
+      });
+
+      function updateAllVisualComponents(clusterId, zonaBaru, jumlahBaru, persentaseBaru, dominanBaru) {
+          zonaBaru = zonaBaru.trim();
+
+          // 1. UPDATE DATA PADA TABEL RINGKASAN & RINCIAN DETAIL
+          const rowSummary = document.getElementById(`row-cluster-${clusterId}`);
+          if(rowSummary) {
+              const txtZona = rowSummary.querySelector(".zona-text");
+              txtZona.innerText = zonaBaru;
+              txtZona.setAttribute("data-zona-val", zonaBaru);
+
+              rowSummary.querySelector(".jumlah-text").innerText = jumlahBaru + " Wilayah";
+              rowSummary.querySelector(".persentase-text").innerText = persentaseBaru + "%";
+
+              const elDominan = rowSummary.querySelector(".dominan-text");
+              elDominan.innerText = dominanBaru;
+              elDominan.setAttribute("title", dominanBaru);
+
+              const btnView = rowSummary.querySelector(".btn-view-dominan");
+              if(btnView) btnView.setAttribute("data-text", dominanBaru);
+
+              const btnEdit = rowSummary.querySelector(".btn-edit");
+              btnEdit.setAttribute("data-zona", zonaBaru);
+              btnEdit.setAttribute("data-jumlah", jumlahBaru);
+              btnEdit.setAttribute("data-persentase", persentaseBaru);
+              btnEdit.setAttribute("data-dominan", dominanBaru);
+          }
+
+          document.querySelectorAll(`#detilClusteredBody tr[data-row-cluster="${clusterId}"]`).forEach(tr => {
+              const el = tr.querySelector(".label-zona-text");
+              if(el) {
+                  el.innerText = zonaBaru;
+                  el.setAttribute("data-zona-val", zonaBaru);
+              }
+          });
+
+          applyBadgeStyles();
+
+          // 2. UPDATE GRAFIK BATANG
+          const targetLabelCluster = `Cluster ${clusterId}`;
+          const barLabelIndex = clusterChartObj.data.labels.indexOf(targetLabelCluster);
+
+          if (barLabelIndex !== -1) {
+              clusterChartObj.data.datasets[0].data[barLabelIndex] = parseInt(jumlahBaru);
+              clusterChartObj.data.datasets[0].backgroundColor[barLabelIndex] = warnaZonaMapping[zonaBaru] || warnaZonaMapping["Default"];
+              clusterChartObj.update();
+          }
+
+          // 3. UPDATE GRAFIK PIE
+          const pieLabelIndex = zonaChartObj.data.labels.map(l => l.trim()).indexOf(zonaLamaSebelumEdit);
+          if (pieLabelIndex !== -1) {
+              zonaChartObj.data.labels[pieLabelIndex] = zonaBaru;
+              zonaChartObj.data.datasets[0].data[pieLabelIndex] = parseInt(jumlahBaru);
+              zonaChartObj.data.datasets[0].backgroundColor[pieLabelIndex] = warnaZonaMapping[zonaBaru] || warnaZonaMapping["Default"];
+          } else {
+              zonaChartObj.data.labels.push(zonaBaru);
+              zonaChartObj.data.datasets[0].data.push(parseInt(jumlahBaru));
+              zonaChartObj.data.datasets[0].backgroundColor.push(warnaZonaMapping[zonaBaru] || warnaZonaMapping["Default"]);
+          }
+          zonaChartObj.update();
+
+          // 4. REFRESH PETA (IFRAME)
+          const iframePeta = document.querySelector("iframe[src*='peta_cluster.html']");
+          if (iframePeta) {
+              const baseSrc = iframePeta.src.split('?')[0];
+              iframePeta.src = baseSrc + "?t=" + new Date().getTime();
+          }
+      }
+
+      document.getElementById("formEditCluster").addEventListener("submit", function(e) {
+          e.preventDefault();
+
+          const clusterId = document.getElementById("edit_id_cluster").value;
+          const zonaBaru = document.getElementById("edit_zona").value;
+          const jumlahBaru = document.getElementById("edit_jumlah").value;
+          const persentaseBaru = document.getElementById("edit_persentase").value;
+          const dominanBaru = document.getElementById("edit_dominan").value;
+
+          const formData = new FormData(this);
+
+          fetch("/update-cluster-label", {
+              method: "POST",
+              body: formData
+          })
+          .then(response => response.json())
+          .then(data => {
+              if(data.success) {
+                  updateAllVisualComponents(clusterId, zonaBaru, jumlahBaru, persentaseBaru, dominanBaru);
+                  targetModal.hide();
+                  alert("Seluruh komponen data, grafik warna, dan peta berhasil diperbarui secara serasi!");
+              } else {
+                  alert("Gagal memperbarui label: " + data.message);
+              }
+          })
+          .catch(error => {
+              console.error("Error:", error);
+              alert("Terjadi kesalahan sistem saat memperbarui data.");
+          });
+      });
+  });
+</script>
+{% endblock %}

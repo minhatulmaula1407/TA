@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Sistem Analisis Keamanan Laut</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #0f172a; /* Warna gelap pekat luar card */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Background Grid Efek Taktis */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(rgba(30, 41, 59, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 41, 59, 0.3) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 1;
+        }
+
+        /* Container Card Utama */
+        .login-card {
+            width: 100%;
+            max-width: 960px;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            min-height: 580px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ================= SISI KIRI (VISUAL & BRANDING) ================= */
+        .left-side {
+            width: 50%;
+            position: relative;
+            /* PERBAIKAN UTAMA: Jalur filename diubah dari 'static/kapal.jpeg' menjadi 'kapal.jpeg' */
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(11, 53, 114, 0.75) 100%), 
+                        url("{{ url_for('static', filename='kapal.jpeg') }}") no-repeat center center;
+            background-size: cover;
+            padding: 45px 35px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .logo-bakamla {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .left-title {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .left-subtitle {
+            font-size: 13px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 320px;
+            line-height: 1.6;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        /* ================= SISI KANAN (FORM LOGIN) ================= */
+        .right-side {
+            width: 50%;
+            background: #ffffff;
+            padding: 45px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Ikon Gembok di Atas */
+        .lock-icon-container {
+            width: 65px;
+            height: 65px;
+            background-color: #eff6ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #0b3572;
+            font-size: 26px;
+        }
+
+        .right-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .right-subtitle {
+            font-size: 13px;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Form Controls */
+        .form-group-item {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .input-group {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .input-group:focus-within {
+            border-color: #0b3572;
+            box-shadow: 0 0 0 3px rgba(11, 53, 114, 0.1);
+        }
+
+        .input-group-text {
+            background: #ffffff;
+            border: none;
+            color: #94a3b8;
+            padding-left: 15px;
+            padding-right: 10px;
+        }
+
+        .form-control {
+            border: none;
+            height: 44px;
+            font-size: 14px;
+            color: #334155;
+            padding-left: 5px;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            background: #ffffff;
+        }
+
+        .password-toggle {
+            background: #ffffff;
+            border: none;
+            color: #94a3b8;
+            padding-right: 15px;
+            cursor: pointer;
+        }
+
+        /* Tombol Login Biru Solid */
+        .btn-login {
+            width: 100%;
+            height: 46px;
+            background-color: #0b3572;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .btn-login:hover {
+            background-color: #082552;
+            transform: translateY(-1px);
+        }
+
+        /* Footer Hak Cipta */
+        .copyright {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 11px;
+            margin-top: 35px;
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE LAYOUT */
+        @media (max-width: 850px) {
+            .login-card {
+                flex-direction: column;
+                max-width: 440px;
+            }
+            .left-side, .right-side {
+                width: 100%;
+            }
+            .left-side {
+                padding: 40px 20px;
+            }
+            .right-side {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        
+        <div class="left-side">
+            <img src="{{ url_for('static', filename='logo_bakamla.png') }}" alt="Logo BAKAMLA" class="logo-bakamla" onerror="this.src='/static/logobakamla.png'">
+            
+            <h1 class="left-title">Sistem Analisis<br>Keamanan Laut</h1>
+            <p class="left-subtitle">
+                Analisis Klasterisasi Pelanggaran Keamanan Laut di Wilayah Perairan Indonesia
+            </p>
+        </div>
+
+        <div class="right-side">
+            
+            <div class="lock-icon-container">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <h2 class="right-title">Login</h2>
+            <p class="right-subtitle">Masukkan username dan password<br>untuk masuk ke sistem</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-danger py-2 px-3 small border-0 mb-3" style="background-color: #fef2f2; color: #991b1b; border-radius: 6px;">
+                            <i class="fas fa-exclamation-triangle me-2"></i> {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+                
+                <div class="form-group-item">
+                    <label class="form-label">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-user"></i>
+                        </span>
+                        <input type="text" name="username" class="form-control" placeholder="Masukkan username" required autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group-item">
+                    <label class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input type="password" id="passwordField" name="password" class="form-control" placeholder="Masukkan password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <i class="fa-regular fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-login">Login</button>
+            </form>
+
+            <div class="copyright">
+                &copy; 2026 Badan Keamanan Laut Republik Indonesia.<br>All rights reserved.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordField = document.getElementById('passwordField');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleIcon.classList.replace('fa-regular', 'fa-solid');
+            } else {
+                passwordField.type = 'password';
+                toggleIcon.classList.replace('fa-solid', 'fa-regular');
+            }
+        }
+    </script>
+
+</body>
+</html>

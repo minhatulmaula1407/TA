@@ -1,0 +1,163 @@
+:root{
+    --navy-blue: #0d47a1;
+    --ocean-blue: #1976d2;
+    --madder-red: #dc3545;
+    --snow-white: #ffffff;
+    --light-gray: #f5f7fa;
+}
+
+body{
+    background-color: var(--light-gray);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================
+SIDEBAR
+========================= */
+
+#sidebar{
+    min-width: 250px;
+    max-width: 250px;
+    min-height: 100vh;
+    background: var(--navy-blue);
+    color: white;
+    transition: all 0.3s;
+    position: fixed;
+    z-index: 1000;
+}
+
+#sidebar .sidebar-header{
+    padding: 20px;
+    background: #0a3a82;
+    border-bottom: 2px solid var(--madder-red);
+}
+
+#sidebar ul.components{
+    padding: 20px 0;
+}
+
+#sidebar ul li a{
+    padding: 15px 25px;
+    display: block;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+#sidebar ul li a:hover{
+    background: var(--madder-red);
+    padding-left: 35px;
+}
+
+#sidebar ul li.active > a{
+    background: var(--ocean-blue);
+    border-left: 5px solid var(--madder-red);
+}
+
+/* =========================
+CONTENT
+========================= */
+
+#content{
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    transition: all 0.3s;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+.navbar{
+    background: var(--snow-white) !important;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* =========================
+CARD
+========================= */
+
+.card{
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* =========================
+TABLE
+========================= */
+
+.table{
+    font-size: 14px;
+}
+
+.table th{
+    background-color: var(--ocean-blue);
+    color: white;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table td{
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* =========================
+BUTTON
+========================= */
+
+.btn{
+    border-radius: 8px;
+}
+
+/* =========================
+TEXT
+========================= */
+
+h1,h2,h3,h4,h5{
+    font-weight: bold;
+}
+
+/* =========================
+FOOTER
+========================= */
+
+.footer{
+    margin-top: auto;
+    padding: 20px;
+    text-align: center;
+    background: white;
+    border-top: 1px solid #ddd;
+    color: #6c757d;
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media (max-width: 768px){
+
+    #sidebar{
+        margin-left: -250px;
+    }
+
+    #sidebar.active{
+        margin-left: 0;
+    }
+
+    #content{
+        width: 100%;
+        margin-left: 0;
+    }
+
+    #content.active{
+        margin-left: 250px;
+    }
+
+}
